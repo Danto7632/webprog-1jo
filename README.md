@@ -10,9 +10,9 @@
 
 | 담당 | 파트 | 폴더 | 주요 파일 |
 |------|------|------|-----------|
-| **정인겸** | 시스템 · 프레임 *(기본 틀)* | `/` (루트) | `boot.html` · `login.html` · `main.html` · `mycomputer.html` · `recyclebin.html` · `common.css` · `app.css` |
+| **정인겸** | 시스템 · 프레임 · 종료 *(기본 틀)* | `/` · `shutdown/` | `boot` · `login` · `main` · `mycomputer` · `recyclebin` · `shutdown/*` · `common.css` · `app.css` |
 | **백경록** | 브라우저 (옛 IE6 / 야후) | `browser/` | `ie6.html` · `yahoo.html` |
-| **가정운** | 시스템 종료 | `shutdown/` | `shutdown1.html` *(초안)* |
+| **가정운** | **PPT · 대본** *(발표 전담)* | 발표 자료 | `1조_발표초안.pptx` · 발표 대본 |
 | **이한결** | 생산성 · 오락 | `apps/` | `calc.html` · `gallery.html` · `game.html` · `memo.html` |
 | **윤희근** | 미디어 · 팀 소개 | `media/` | `video.html` · `music.html` · `team.html` · `paint.html` |
 
@@ -102,7 +102,7 @@
 - [x] 도움말 페이지(`help.html`) + 시작 메뉴 연결
 - [x] 종료 흐름 완성 (종료 중 → 꺼진 컴퓨터 → 전원 클릭 → 재부팅 루프)
 - [ ] 미디어 실제 영상·음악 파일 교체 (현재 더미/placeholder)
-- [ ] 발표 자료 · 시연 리허설
+- [ ] 발표 자료(PPT·대본) · 시연 리허설 — **가정운 전담**
 
 ---
 
