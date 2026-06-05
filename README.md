@@ -11,10 +11,10 @@
 | 담당 | 파트 | 폴더 | 주요 파일 |
 |------|------|------|-----------|
 | **정인겸** | 시스템 · 프레임 *(기본 틀)* | `/` (루트) | `boot.html` · `login.html` · `main.html` · `mycomputer.html` · `recyclebin.html` · `common.css` · `app.css` |
-| **백경록** | 브라우저 (옛 IE6 / 야후) | `경록_브라우저/` | `ie6.html` · `yahoo.html` |
-| **가정운** | 시스템 종료 | `정운_종료/` | `shutdown1.html` |
-| **이한결** | 생산성 · 오락 | `한결_앱/` | `calc.html` · `gallery.html` · `game.html` · `memo.html` |
-| **윤희근** | 미디어 · 팀 소개 | `희근_미디어/` | `video.html` · `music.html` · `team.html` · `paint.html` |
+| **백경록** | 브라우저 (옛 IE6 / 야후) | `browser/` | `ie6.html` · `yahoo.html` |
+| **가정운** | 시스템 종료 | `shutdown/` | `shutdown1.html` |
+| **이한결** | 생산성 · 오락 | `apps/` | `calc.html` · `gallery.html` · `game.html` · `memo.html` |
+| **윤희근** | 미디어 · 팀 소개 | `media/` | `video.html` · `music.html` · `team.html` · `paint.html` |
 
 > 정인겸의 파일이 전체를 잇는 **기본 틀**이라 루트에 두고, 각 조원 파트는 폴더로 구분했습니다.
 
@@ -44,10 +44,10 @@
 ├─ mycomputer.html · recyclebin.html          # 인겸: 기본 창
 ├─ common.css · app.css                        # 인겸: 공통 스타일
 ├─ assets/                                      # 공통 이미지 자산 (실제 XP 아이콘 등)
-├─ 경록_브라우저/   (ie6, yahoo + icons, images)
-├─ 정운_종료/       (shutdown1 + flag.png)
-├─ 한결_앱/         (calc, gallery, game, memo + photo)
-├─ 희근_미디어/     (video, music, team, paint + media)
+├─ browser/   (ie6, yahoo + icons, images)
+├─ shutdown/       (shutdown1 + flag.png)
+├─ apps/         (calc, gallery, game, memo + photo)
+├─ media/     (video, music, team, paint + media)
 └─ README.md
 ```
 
