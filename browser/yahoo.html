@@ -1,14 +1,24 @@
 <!DOCTYPE html>
+<!-- 2006년 야후! 코리아 메인 페이지를 재현한 HTML 파일 -->
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
     <title>야후! 코리아 - '2006 FIFA 독일 월드컵 공식 후원 사이트'</title>
+    <!-- 브라우저 탭에 표시되는 파비콘 아이콘 -->
     <link rel="shortcut icon" href="https://web.archive.org/web/20060404233039im_/http://kr.yahoo.com/favicon.ico">
+    <!-- 야후 페이지 전용 스타일시트 연결 -->
     <link rel="stylesheet" href="yahoo_style.css">
+    <style>
+      /* 검색 결과 표시 영역 (검색 버튼 클릭 시 나타남) */
+      .srh_result { margin-top: 10px; padding: 8px 12px; font-size: 13px; color: #333; background: #f7f7f7; border: 1px solid #ddd; max-width: 520px; }
+      .srh_result:empty { display: none; }
+    </style>
 </head>
 <body>
+    <!-- 야후 전체 레이아웃 컨테이너 (#yh) -->
     <div id="yh">
 
+        <!-- 상단 유틸리티 바: 시작페이지 링크, 날짜, 날씨 표시 -->
         <div id="tph">
             <p class="l">
                 <a href="#" id="hm">야후!를 시작페이지로</a>
@@ -21,6 +31,8 @@
             </p> 
         </div>
 
+        <!-- 메인 헤더: 야후 로고 + 게임·금융·메일 등 서비스 메뉴 링크 -->
+        <!-- 배경 이미지(m7v9.gif)에 메뉴가 포함되어 있고, 각 링크는 절대 위치로 배치 -->
         <div id="msh">
             <a href="#" class="m_game" title="게임">게임</a>
             <a href="#" class="m_finance" title="금융정보">금융정보</a>
@@ -32,9 +44,13 @@
             <a href="#" class="m_help" title="고객센터">고객센터</a>
         </div>
 
+        <!-- 검색 섹션: 배너, 검색폼, 검색 결과, 인기검색어 포함 -->
         <section id="srh">
+            <!-- 검색창 위 배너 이미지 영역 -->
             <div class="srh_banner"></div>
 
+            <!-- 검색 폼: 검색 유형 선택(select) + 검색어 입력(input) + 검색 버튼 -->
+            <!-- method="get": 검색어가 URL에 붙어서 전송되는 방식 -->
             <form name="search" action="#" method="get">
                 <select name="type" class="srh_select">
                     <option value="total" selected>통합검색</option>
@@ -49,9 +65,12 @@
                     <option value="shopping">쇼핑</option>
                     <option value="geogi">거기</option>
                 </select>
-                <input type="text" name="p" class="srh_input" autocomplete="off">
-                <input type="submit" value="검색" class="srh_submit">
+                <input type="text" name="p" id="srh-input" class="srh_input" autocomplete="off">
+                <input type="button" value="검색" id="srh-go" class="srh_submit">
             </form>
+            <!-- 검색 결과 (검색 버튼 클릭 시 JS가 표시) -->
+            <div id="srh-result" class="srh_result"></div>
+            <!-- 빠른 검색 버튼 모음: 허브·거기·야미 등 서비스별 바로가기 -->
             <div class="srh_btn">
                 <input type="button" value="허브BETA">
                 <input type="button" value="거기">
@@ -62,6 +81,7 @@
                 <input type="button" value="뉴스">
                 <input type="button" value="쇼핑">
             </div>
+            <!-- 인기검색어·허브검색 키워드 목록 -->
             <div class="srh_keyword">
                 <div class="k_row popular_title">
                     <strong >인기검색어</strong>
@@ -76,5 +96,26 @@
                     </span>
                 </div>
             </div>
-        </section> </div> </body>
+        </section>
+    </div>
+
+    <script>
+      /* 검색 버튼 클릭 → 결과 표시 (배운 addEventListener · getElementById 활용) */
+      /* ※ textContent 로 글자를 바꾸는 부분은 수업 범위를 살짝 넘어, 표시용으로만 간단히 사용 */
+      // getElementById: id 속성으로 요소를 찾아 가져오는 DOM 메서드
+      document.getElementById('srh-go').addEventListener('click', function () {
+        // 검색어 입력창의 현재 값을 읽어옴
+        var q = document.getElementById('srh-input').value;
+        // 결과를 표시할 div 요소를 변수에 저장
+        var box = document.getElementById('srh-result');
+        if (q === '') {
+          // 검색어가 빈 문자열이면 안내 메시지 표시
+          box.textContent = '검색어를 입력해 주세요.';
+        } else {
+          // [참고] textContent: 요소 안의 텍스트를 바꾸는 DOM 속성 (수업 심화 내용)
+          box.textContent = q + ' 에 대한 검색 결과: 해당 검색어와 일치하는 결과가 없습니다.';
+        }
+      });
+    </script>
+</body>
 </html>

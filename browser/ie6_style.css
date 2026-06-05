@@ -1,3 +1,7 @@
+/* -------------------------------------------------------
+   [1] 전체 레이아웃 기본 설정
+   페이지 전체를 화면에 꽉 채우고, 세로 방향 flex로 쌓는다
+------------------------------------------------------- */
 html, body {
     margin: 0;
     padding: 0;
@@ -6,15 +10,22 @@ html, body {
     font-family: 'Gulim', sans-serif;
     font-size: 12px;
     background-color: #F0ECE0;
-    overflow: hidden;
+    overflow: hidden;   /* 스크롤바 숨김 → 브라우저처럼 보이게 */
     display: flex;
-    flex-direction: column;
+    flex-direction: column; /* 자식(헤더·본문·상태바)을 위→아래로 배치 */
 }
 
+/* -------------------------------------------------------
+   [2] 브라우저 헤더 컨테이너
+   flex-shrink: 0 → 본문이 줄어들어도 헤더 높이는 고정
+------------------------------------------------------- */
 .browser-header {
     flex-shrink: 0;
 }
 
+/* -------------------------------------------------------
+   [3] 메뉴바 (파일·편집·보기·즐겨찾기·도구·도움말)
+------------------------------------------------------- */
 .menu-bar {
     display: flex;
     gap: 12px;
@@ -23,16 +34,21 @@ html, body {
     border-bottom: 1px solid #D6D2C4;
 }
 
+/* 메뉴 항목 하나하나의 기본 모양 */
 .menu-item {
     padding: 2px 4px;
     cursor: pointer;
 }
 
+/* 메뉴 항목에 마우스를 올리면 XP 파란색 배경으로 강조 */
 .menu-item:hover {
     background-color: #316AC5;
     color: white;
 }
 
+/* -------------------------------------------------------
+   [4] 툴바 (버튼들이 가로로 늘어서는 줄)
+------------------------------------------------------- */
 .toolbar {
     display: flex;
     align-items: center;
@@ -41,6 +57,7 @@ html, body {
     border-bottom: 1px solid #D6D2C4;
 }
 
+/* 툴바 버튼 기본 스타일: 배경 없음, 테두리 투명으로 시작 */
 .tool-btn {
     display: flex;
     align-items: center;
@@ -52,32 +69,38 @@ html, body {
     border-radius: 2px;
 }
 
+/* 마우스를 올리면 XP 스타일 하이라이트 테두리·배경 표시 */
 .tool-btn:hover {
     border: 1px solid #7F9DB9;
     background-color: #FFF;
     box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.1);
 }
 
+/* disabled 클래스가 붙으면 클릭 커서를 기본 화살표로 변경 */
 .tool-btn.disabled, .arrow-btn.disabled {
     cursor: default;
 }
 
+/* 버튼 옆 텍스트 레이블 ("뒤로", "검색" 등) */
 .btn-text {
     font-size: 14px;
     margin-left: 4px;
 }
 
+/* 비활성화 상태의 버튼 텍스트와 화살표를 회색으로 표시 */
 .tool-btn.disabled .btn-text, .arrow-btn.disabled .triangle {
     color: #808080;
     font-weight: normal;
 }
 
+/* 비활성화 버튼은 호버해도 스타일 변화 없음 */
 .tool-btn.disabled:hover, .arrow-btn.disabled:hover {
     border: 1px solid transparent;
     background-color: transparent;
     box-shadow: none;
 }
 
+/* 뒤로 버튼만 오른쪽 여백 추가 (화살표 버튼과 붙여 보이게) */
 #btn-back {
     padding-right: 12px;
 }
@@ -86,6 +109,9 @@ html, body {
     margin-left: 2px;
 }
 
+/* -------------------------------------------------------
+   [5] 툴바 아이콘 박스 (버튼 안의 이미지를 24×24로 정렬)
+------------------------------------------------------- */
 .tool-icon-box {
     width: 24px;
     height: 24px;
@@ -94,12 +120,16 @@ html, body {
     justify-content: center;
 }
 
+/* 아이콘 이미지를 박스 크기에 맞게 축소·확대 */
 .tool-icon-box img {
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
 
+/* -------------------------------------------------------
+   [6] 드롭다운 화살표 버튼 (▼ 모양 작은 버튼)
+------------------------------------------------------- */
 .arrow-btn {
     background-color: #F0ECE0;
     border: 1px solid transparent;
@@ -116,12 +146,14 @@ html, body {
     background-color: #FFF;
 }
 
+/* transform: scaleX(2) → 삼각형을 가로로 2배 늘려 납작하게 표현 */
 .arrow-btn .triangle {
     display: inline-block;
     font-size: 6px;
     transform: scaleX(2);
 }
 
+/* 툴바 버튼 그룹 사이의 세로 구분선 */
 .separator {
     width: 1px;
     height: 30px;
@@ -129,6 +161,9 @@ html, body {
     margin: 0 6px;
 }
 
+/* -------------------------------------------------------
+   [7] 주소표시줄 영역
+------------------------------------------------------- */
 .address-bar {
     display: flex;
     align-items: center;
@@ -138,12 +173,14 @@ html, body {
     border-bottom: 1px solid #999;
 }
 
+/* "주소(D)" 레이블 텍스트 스타일 */
 .address-label {
     font-size: 14px;
     color: #808080;
     margin-right: 2px;
 }
 
+/* URL 입력창 감싸는 흰색 박스 (flex-grow:1 → 남는 공간을 모두 차지) */
 .address-input-wrapper {
     flex-grow: 1;
     display: flex;
@@ -154,6 +191,7 @@ html, body {
     box-shadow: inset 1px 1px 1px rgba(0, 0, 0, 0.1);
 }
 
+/* 주소창 안 파비콘 아이콘 크기 고정 박스 */
 .address-icon-box {
     width: 24px;
     height: 24px;
@@ -168,6 +206,7 @@ html, body {
     object-fit: contain;
 }
 
+/* URL 텍스트 입력 필드: 테두리·윤곽선 제거하여 박스와 자연스럽게 합침 */
 .address-field {
     width: 100%;
     border: none;
@@ -177,6 +216,7 @@ html, body {
     background: none;
 }
 
+/* "이동" 버튼 기본 스타일 */
 .go-btn {
     display: flex;
     align-items: center;
@@ -193,17 +233,26 @@ html, body {
     border: 1px solid #7F9DB9;
 }
 
+/* -------------------------------------------------------
+   [8] 브라우저 본문 영역 (iframe이 채우는 흰색 공간)
+   flex: 1 → 헤더·상태바를 제외한 나머지 공간을 모두 차지
+------------------------------------------------------- */
 .browser-body {
     flex: 1;
     background-color: #FFF;
 }
 
+/* iframe을 본문 영역 전체에 꽉 채우고 테두리 제거 */
 .browser-iframe {
     width: 100%;
     height: 100%;
     border: none;
 }
 
+/* -------------------------------------------------------
+   [9] 하단 상태표시줄
+   flex-shrink: 0 → 본문이 줄어도 상태바 높이는 고정
+------------------------------------------------------- */
 .status-bar {
     display: flex;
     align-items: center;
@@ -214,35 +263,40 @@ html, body {
     flex-shrink: 0;
 }
 
+/* 상태바 왼쪽: 로딩 상태 텍스트가 들어가는 넓은 영역 */
 .status-left {
     flex: 1;
     height: 100%;
     padding: 0 2px;
 }
 
+/* 상태바 오른쪽: 보안 영역 패널들을 가로로 나열 */
 .status-right {
     display: flex;
     height: 100%;
 }
 
+/* 개별 영역 칸 (인터넷, 빈칸 등) */
 .status-zone {
     height: 100%;
     width: 100px;
     padding: 0 2px;
 }
 
+/* XP 특유의 오목하게 보이는 inset 테두리 효과 */
 .status-inset {
     display: flex;
     align-items: center;
     height: 100%;
     width: 100%;
     border: 1px solid #808080;
-    border-right-color: #FFF;
+    border-right-color: #FFF;  /* 오른쪽·아래를 흰색으로 → 오목한 느낌 */
     border-bottom-color: #FFF;
     padding: 0 4px;
     box-sizing: border-box;
 }
 
+/* 상태바 안 작은 아이콘 (16×16) */
 .status-icon {
     width: 16px;
     height: 16px;
@@ -258,6 +312,7 @@ html, body {
     object-fit: contain;
 }
 
+/* "완료" 등 상태 메시지 텍스트 */
 #status-message {
     font-size: 11px;
     overflow: hidden;

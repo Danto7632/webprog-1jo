@@ -1,25 +1,37 @@
 /* -------------------------------------------------------------
-   [1] Reset & Base Layout 
+   [1] Reset & Base Layout
+   페이지 기본 글꼴, 링크 색, 이미지 테두리 초기화
 ------------------------------------------------------------- */
+/* 본문·표 셀 공통 글꼴·줄간격·색상 */
 body, td, th { font: 12px 굴림, sans-serif; line-height: 1.5; color: #474747; }
+/* 링크 밑줄 제거 */
 a { text-decoration: none; }
+/* 방문 전 링크 색상 */
 a:link { color: #036; }
+/* 마우스를 올리면 밑줄 표시 */
 a:hover { text-decoration: underline; }
+/* 이미지 링크 주위 파란 테두리 제거 */
 a img { border: none; }
 
+/* 야후 전체 레이아웃 컨테이너: 가로 780px로 가운데 정렬 */
 #yh { margin: 0 auto; width: 780px; text-align: left; position: relative; }
 
 /* -------------------------------------------------------------
    [2] Top Utility Bar (#tph)
+   상단 회색 유틸리티 바: 시작페이지 링크·날짜·날씨 표시줄
 ------------------------------------------------------------- */
+/* 회색 배경 17px 높이 바, z-index로 다른 요소 위에 표시 */
 #tph { background: #f2f2f2; border-bottom: 1px solid #D9D9D9; height: 17px; clear: both; position: relative; z-index: 999; }
+/* 유틸리티 바 안 모든 요소를 11px 돋움 폰트로 통일 */
 #tph * { font: 11px 돋움; }
 
+/* 왼쪽 고정 위치: "야후!를 시작페이지로" 링크 */
 #tph .l { position: absolute; left: 10px; top: 4px; margin: 0; padding: 0; }
 
-#tph .r { 
-    position: absolute; 
-    right: 0; 
+/* 오른쪽 고정 위치: 날짜·날씨 정보 영역 */
+#tph .r {
+    position: absolute;
+    right: 0;
     top: 0;
     margin: 0 3px 0 0; 
     padding: 0;
@@ -50,7 +62,9 @@ a img { border: none; }
 
 /* -------------------------------------------------------------
    [3] Main Header (#msh)
+   야후 로고와 서비스 메뉴가 포함된 배경 이미지 헤더
 ------------------------------------------------------------- */
+/* 배경 이미지(m7v9.gif) 한 장으로 로고+메뉴를 모두 표현 */
 #msh {
     clear: both;
     position: relative;
@@ -59,6 +73,8 @@ a img { border: none; }
     background: url(images/m7v9.gif) no-repeat 0 0 !important;
 }
 
+/* 각 메뉴 링크: 텍스트를 -9999px 밖으로 밀어 숨기고
+   배경 이미지 위에 투명한 클릭 영역만 남기는 기법 */
 #msh a {
     position: absolute;
     display: block;
@@ -68,7 +84,7 @@ a img { border: none; }
     overflow: hidden;
 }
 
-/* 메뉴 위치 */
+/* 각 메뉴 링크의 절대 위치 좌표 (배경 이미지 기준) */
 #msh .m_game    { left: 75px; top: 0; width: 44px;  height: 52px; } 
 #msh .m_finance { left: 150px; top: 0; width: 52px;  height: 52px; } 
 #msh .m_mail    { left: 220px; top: 0; width: 44px;  height: 52px; } 
@@ -82,7 +98,9 @@ a img { border: none; }
 
 /* -------------------------------------------------------------
    [4] Search Area (#srh)
+   검색 폼·버튼·인기검색어가 모인 중앙 검색 영역
 ------------------------------------------------------------- */
+/* 검색 전체 영역: 가로 700px, 요소들을 세로로 가운데 정렬 */
 #srh {
     width: 700px;
     margin: 0 auto;
@@ -92,6 +110,7 @@ a img { border: none; }
     gap: 15px;
 }
 
+/* 검색 폼: select + input + button을 한 줄로 가운데 정렬 */
 form[name="search"] {
     display: flex;
     justify-content: center;
@@ -99,16 +118,19 @@ form[name="search"] {
     gap: 10px;
 }
 
+/* 검색 유형 드롭다운과 검색 버튼 공통 높이 */
 .srh_select, .srh_submit {
     font-size: 10px;
     height: 18px;
     vertical-align: middle;
 }
 
+/* 검색어 입력창 너비 고정 */
 .srh_input{
     width: 250px;
 }
 
+/* 빠른 검색 버튼들(허브·거기 등)을 가로로 배열, 넘치면 줄바꿈 */
 .srh_btn {
     display: flex;
     gap: 6px;
@@ -116,6 +138,7 @@ form[name="search"] {
     justify-content: center;
 }
 
+/* 인기검색어·허브검색을 양쪽으로 나란히 배치 */
 .srh_keyword {
     display: flex;
     justify-content: space-between;
@@ -123,11 +146,13 @@ form[name="search"] {
     width: 100%;
 }
 
+/* 검색어 행: 제목과 링크 목록을 가로로 정렬 */
 .k_row {
     display: flex;
     align-items: center;
 }
 
+/* 인기검색어 등 제목 레이블 오른쪽 여백 */
 .k_row strong {
     margin-right: 10px
 }
