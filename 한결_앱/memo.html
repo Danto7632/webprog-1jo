@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>제목 없음 - 메모장</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    font-family:"굴림", sans-serif;
+    background:#ece9d8;
+}
+/* 타이틀바*/
+.title-bar{
+    background:#2b55c7;
+    color:white;
+    padding:4px 8px;
+    font-weight:bold;
+    font-size:12px;
+}
+
+/* 메뉴바 */
+.menu-bar{
+    display:flex;
+    gap:15px;
+    padding:4px 8px;
+    border-bottom:1px solid #979488;
+    background:#dbdbd4;
+    font-size:12px;
+}
+
+/* 메모영역 */
+.editor{
+    flex:1;
+    border:none;
+    outline:none;
+    resize:none;
+    padding:6px;
+    font-size:12px;
+    font-family:"굴림체", monospace;
+    background:white;
+}
+
+/* 상태바 */
+.status-bar{
+    height:22px;
+    border-top:1px solid #aca899;
+    background:#ece9d8;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 6px;
+    font-size:11px;
+}
+
+.menu-bar span:hover{
+    background:#316ac5;
+    color:white;
+}
+
+.menu-bar span{
+    cursor: default;
+
+}
+.status-bar{
+    background:#f0f8ff;
+}
+
+</style>
+</head>
+
+<body>
+<div class="title-bar">
+    제목 없음 - 메모장
+</div>
+
+<div class="menu-bar">
+    <span>파일(F)</span>
+    <span>편집(E)</span>
+    <span>서식(O)</span>
+    <span>보기(V)</span>
+    <span>도움말(H)</span>
+</div>
+
+
+<textarea
+id="memo"
+class="editor"
+oninput="updateCount()"></textarea>
+
+<div class="status-bar">
+    <span id="count">0자</span>
+    <span>Windows 메모장</span>
+</div>
+
+<script>
+function updateCount(){
+    let text =
+    document.getElementById("memo").value;
+
+    document.getElementById("count")
+    .innerText =
+    "" + text.length + "자";
+}
+
+</script>
+
+</body>
+</html>
+
+

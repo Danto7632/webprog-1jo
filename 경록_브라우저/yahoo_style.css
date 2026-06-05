@@ -1,0 +1,133 @@
+/* -------------------------------------------------------------
+   [1] Reset & Base Layout 
+------------------------------------------------------------- */
+body, td, th { font: 12px 굴림, sans-serif; line-height: 1.5; color: #474747; }
+a { text-decoration: none; }
+a:link { color: #036; }
+a:hover { text-decoration: underline; }
+a img { border: none; }
+
+#yh { margin: 0 auto; width: 780px; text-align: left; position: relative; }
+
+/* -------------------------------------------------------------
+   [2] Top Utility Bar (#tph)
+------------------------------------------------------------- */
+#tph { background: #f2f2f2; border-bottom: 1px solid #D9D9D9; height: 17px; clear: both; position: relative; z-index: 999; }
+#tph * { font: 11px 돋움; }
+
+#tph .l { position: absolute; left: 10px; top: 4px; margin: 0; padding: 0; }
+
+#tph .r { 
+    position: absolute; 
+    right: 0; 
+    top: 0;
+    margin: 0 3px 0 0; 
+    padding: 0;
+    height: 17px;
+    line-height: 17px; 
+    color: #474747; 
+    text-align: right; 
+}
+
+#tph .r a, 
+#tph .r span { 
+    display: inline-block;
+    vertical-align: middle; 
+    color: #474747; 
+    line-height: 17px;
+}
+
+#tph .r em { font-style: normal; font-weight: bold; vertical-align: middle; }
+
+#tph .r a img { 
+    margin-left: 2px; 
+    vertical-align: middle; 
+    position: relative; 
+    top: -1px; 
+}
+
+#tph .wd { background: #fff; border: 1px solid #A768DA; display: none; width: 158px; position: absolute; right: 0; top: 18px; z-index: 1000; }
+
+/* -------------------------------------------------------------
+   [3] Main Header (#msh)
+------------------------------------------------------------- */
+#msh {
+    clear: both;
+    position: relative;
+    width: 780px;
+    height: 52px;
+    background: url(images/m7v9.gif) no-repeat 0 0 !important;
+}
+
+#msh a {
+    position: absolute;
+    display: block;
+    text-indent: -9999px;
+    font-size: 0;
+    line-height: 0;
+    overflow: hidden;
+}
+
+/* 메뉴 위치 */
+#msh .m_game    { left: 75px; top: 0; width: 44px;  height: 52px; } 
+#msh .m_finance { left: 150px; top: 0; width: 52px;  height: 52px; } 
+#msh .m_mail    { left: 220px; top: 0; width: 44px;  height: 52px; } 
+
+#msh .logo_red  { left: 300px; top: 0; width: 185px; height: 52px; } 
+
+#msh .m_kids    { left: 520px; top: 0; width: 44px;  height: 52px; } 
+#msh .m_music   { left: 590px; top: 0; width: 44px;  height: 52px; } 
+#msh .m_blog    { left: 660px; top: 0; width: 44px;  height: 52px; } 
+#msh .m_help    { left: 730px; top: 7px; width: 56px;  height: 20px; } 
+
+/* -------------------------------------------------------------
+   [4] Search Area (#srh)
+------------------------------------------------------------- */
+#srh {
+    width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+form[name="search"] {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.srh_select, .srh_submit {
+    font-size: 10px;
+    height: 18px;
+    vertical-align: middle;
+}
+
+.srh_input{
+    width: 250px;
+}
+
+.srh_btn {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.srh_keyword {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.k_row {
+    display: flex;
+    align-items: center;
+}
+
+.k_row strong {
+    margin-right: 10px
+}

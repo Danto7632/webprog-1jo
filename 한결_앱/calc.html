@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>계산기</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"굴림",sans-serif;
+    font-size:12px;
+    background:#ece9d8;
+}
+
+/* 메뉴바 */
+
+header{
+    padding:4px 8px;
+    border-bottom:1px solid #999;
+    background:#ece9d8;
+}
+
+.menu{
+    display:flex;
+    gap:15px;
+}
+
+.menu span{
+    padding:2px 4px;
+    cursor:default;
+}
+
+.menu span:hover{
+    background:#316ac5;
+    color:white;
+}
+
+/* 타이틀바*/
+.title-bar{
+    background:#2b55c7;
+    color:white;
+    padding:4px 8px;
+    font-weight:bold;
+    font-size:12px;
+}
+
+/* 계산기 */
+
+main{
+    padding:4px;
+}
+
+.calculator{
+    width:220px;
+}
+
+/* 화면 */
+
+.display{
+    width:96%;
+    height:28px;
+
+    border:1px solid #808080;
+
+    background:white;
+
+    text-align:right;
+
+    padding-right:6px;
+
+    margin-bottom:4px;
+
+    font-size:16px;
+}
+
+/* 버튼 영역 */
+
+article{
+    display:grid;
+
+    grid-template-columns:
+    35px
+    42px
+    42px
+    42px
+    42px;
+
+    gap:2px;
+}
+
+/* 버튼 */
+
+button{
+    height:24px;
+
+    font-size:12px;
+
+    background:#ece9d8;
+
+    border-top:1px solid white;
+    border-left:1px solid white;
+    border-right:1px solid #808080;
+    border-bottom:1px solid #808080;
+
+    cursor:pointer;
+}
+
+.backspace{
+    grid-column: span 2;
+}
+
+button:hover{
+    background:#f5f5f5;
+}
+
+button:active{
+    border-top:1px solid #808080;
+    border-left:1px solid #808080;
+    border-right:1px solid white;
+    border-bottom:1px solid white;
+}
+
+.memory{
+    height:24px;
+
+    border:1px solid #999;
+
+    background:white;
+}
+
+.red{
+    color:red;
+}
+
+.blue{
+    color:blue;
+}
+
+</style>
+</head>
+
+<body>
+<div class="title-bar">
+    계산기
+</div>
+
+<header>
+
+    <div class="menu">
+        <span>편집(E)</span>
+        <span>보기(V)</span>
+        <span>도움말(H)</span>
+    </div>
+
+</header>
+
+<main>
+
+<section class="calculator">
+
+<input
+type="text"
+id="display"
+class="display"
+value="0"
+readonly>
+
+<article>
+
+    <div class="memory"></div>
+
+    <button
+    class="red backspace"
+    onclick="backspace()">
+    Backspace
+    </button>
+
+    <button
+    class="red"
+    onclick="clearEntry()">
+    CE
+    </button>
+
+    <button
+    class="red"
+    onclick="clearDisplay()">
+    C
+    </button>
+
+    <button class="red">MC</button>
+
+    <button
+    class="blue"
+    onclick="addNumber('7')">
+    7
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('8')">
+    8
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('9')">
+    9
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('/')">
+    /
+    </button>
+
+    <button class="red">MR</button>
+
+    <button
+    class="blue"
+    onclick="addNumber('4')">
+    4
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('5')">
+    5
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('6')">
+    6
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('*')">
+    *
+    </button>
+
+    <button class="red">MS</button>
+
+    <button
+    class="blue"
+    onclick="addNumber('1')">
+    1
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('2')">
+    2
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('3')">
+    3
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('-')">
+    -
+    </button>
+
+    <button class="red">M+</button>
+
+    <button
+    class="blue"
+    onclick="addNumber('0')">
+    0
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('.')">
+    .
+    </button>
+
+    <button
+    class="red"
+    onclick="calculate()">
+    =
+    </button>
+
+    <button
+    class="blue"
+    onclick="addNumber('+')">
+    +
+    </button>
+
+</article>
+
+</section>
+
+</main>
+
+<script>
+
+let expression = "";
+
+function addNumber(value){
+
+    if(expression === "" && value === "."){
+        expression = "0.";
+    }
+    else{
+        expression += value;
+    }
+
+    document.getElementById("display").value =
+    expression;
+}
+
+function calculate(){
+
+    try{
+
+        expression =
+        eval(expression).toString();
+
+        document.getElementById("display").value =
+        expression;
+
+    }
+
+    catch(error){
+
+        document.getElementById("display").value =
+        "오류";
+
+        expression = "";
+    }
+}
+
+function clearDisplay(){
+
+    expression = "";
+
+    document.getElementById("display").value =
+    "0";
+}
+
+function backspace(){
+
+    if(expression.length > 0){
+
+        expression =
+        expression.slice(0,-1);
+
+        if(expression === ""){
+            document.getElementById("display").value = "0";
+        }
+        else{
+            document.getElementById("display").value =
+            expression;
+        }
+    }
+}
+
+function clearEntry(){
+
+    let lastOperator = Math.max(
+        expression.lastIndexOf("+"),
+        expression.lastIndexOf("-"),
+        expression.lastIndexOf("*"),
+        expression.lastIndexOf("/")
+    );
+
+    if(lastOperator === -1){
+        expression = "";
+    }
+    else{
+        expression =
+        expression.substring(0, lastOperator + 1);
+    }
+
+    if(expression === ""){
+        document.getElementById("display").value = "0";
+    }
+    else{
+        document.getElementById("display").value =
+        expression;
+    }
+}
+
+</script>
+
+</body>
+</html>

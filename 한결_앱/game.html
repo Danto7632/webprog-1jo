@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>지뢰찾기</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#c0c0c0;
+    font-family:"굴림",sans-serif;
+
+    display:flex;
+    justify-content:center;
+
+    padding-top:20px;
+}
+
+.game{
+
+    padding:10px;
+
+    border-top:2px solid white;
+    border-left:2px solid white;
+    border-right:2px solid #808080;
+    border-bottom:2px solid #808080;
+}
+
+header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:10px;
+
+    padding:8px;
+
+    border-top:2px solid #808080;
+    border-left:2px solid #808080;
+    border-right:2px solid white;
+    border-bottom:2px solid white;
+}
+
+.counter{
+
+    width:60px;
+    height:40px;
+
+    background:black;
+
+    color:red;
+
+    text-align:center;
+
+    line-height:40px;
+
+    font-size:28px;
+}
+
+.face{
+
+    width:40px;
+    height:40px;
+
+    font-size:22px;
+
+    cursor:pointer;
+}
+
+#board{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(9,30px);
+
+    border-top:2px solid #808080;
+    border-left:2px solid #808080;
+    border-right:2px solid white;
+    border-bottom:2px solid white;
+}
+
+.cell{
+
+    width:30px;
+    height:30px;
+
+    background:#c0c0c0;
+
+    border-top:2px solid white;
+    border-left:2px solid white;
+    border-right:2px solid #808080;
+    border-bottom:2px solid #808080;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+
+    font-weight:bold;
+}
+
+.open{
+
+    background:#dcdcdc;
+
+    border:1px solid #999;
+}
+
+.title-bar{
+    background:#0a246a;
+    color:white;
+
+    height:24px;
+
+    display:flex;
+    align-items:center;
+
+    padding-left:6px;
+
+    font-weight:bold;
+
+    margin:-10px -10px 10px -10px;
+}
+
+.window-buttons button{
+    width:18px;
+    height:18px;
+
+    font-size:10px;
+
+    border:1px solid white;
+
+    background:#ece9d8;
+
+    cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="game">
+
+    <div class="title-bar">
+        지뢰찾기
+    </div>
+    
+<header>
+
+    <div class="counter">010</div>
+
+    <button
+    id="face"
+    class="face"
+    onclick="resetGame()">
+    🙂
+    </button>
+
+    <div class="counter">000</div>
+
+</header>
+
+<main id="board"></main>
+
+</div>
+
+<script>
+
+const SIZE = 9;
+const MINE_COUNT = 10;
+
+let mines = [];
+let gameOver = false;
+
+createBoard();
+
+function createBoard(){
+
+    let board =
+    document.getElementById("board");
+
+    board.innerHTML = "";
+
+    mines = [];
+
+    gameOver = false;
+
+    document.getElementById("face")
+    .innerText = "🙂";
+
+    while(mines.length < MINE_COUNT){
+
+        let random =
+        Math.floor(Math.random()*81);
+
+        if(!mines.includes(random)){
+            mines.push(random);
+        }
+    }
+
+    for(let i=0;i<81;i++){
+
+        let cell =
+        document.createElement("div");
+
+        cell.className = "cell";
+
+        cell.dataset.index = i;
+
+        cell.onclick = function(){
+
+            openCell(i,this);
+
+        };
+
+        board.appendChild(cell);
+    }
+}
+
+function openCell(index,cell){
+
+    if(gameOver){
+        return;
+    }
+
+    if(cell.classList.contains("open")){
+        return;
+    }
+
+    cell.classList.add("open");
+
+    if(mines.includes(index)){
+
+        cell.innerText = "💣";
+
+        document.getElementById("face")
+        .innerText = "😵";
+
+        gameOver = true;
+
+        revealMines();
+
+        alert("게임 오버");
+
+        return;
+    }
+
+    let count =
+    countMines(index);
+
+    if(count > 0){
+
+        cell.innerText = count;
+    }
+
+    checkWin();
+}
+
+function countMines(index){
+
+    let row =
+    Math.floor(index / SIZE);
+
+    let col =
+    index % SIZE;
+
+    let count = 0;
+
+    for(let r=-1;r<=1;r++){
+
+        for(let c=-1;c<=1;c++){
+
+            if(r===0 && c===0){
+                continue;
+            }
+
+            let newRow =
+            row + r;
+
+            let newCol =
+            col + c;
+
+            if(
+                newRow >=0 &&
+                newRow < SIZE &&
+                newCol >=0 &&
+                newCol < SIZE
+            ){
+
+                let newIndex =
+                newRow * SIZE + newCol;
+
+                if(mines.includes(newIndex)){
+                    count++;
+                }
+            }
+        }
+    }
+
+    return count;
+}
+
+function revealMines(){
+
+    let cells =
+    document.querySelectorAll(".cell");
+
+    mines.forEach(function(mine){
+
+        cells[mine].innerText = "💣";
+
+        cells[mine].classList.add("open");
+    });
+}
+
+function checkWin(){
+
+    let opened =
+    document.querySelectorAll(".open").length;
+
+    if(opened === 81 - MINE_COUNT){
+
+        document.getElementById("face")
+        .innerText = "😎";
+
+        alert("승리!");
+    }
+}
+
+function resetGame(){
+
+    createBoard();
+}
+
+</script>
+
+</body>
+</html>
