@@ -564,13 +564,43 @@
       <!-- ====================================================
            바탕화면 아이콘 (각 아이콘 = a href + target 으로 iframe 창 열기)
            ==================================================== -->
-      <a class="desktop-icon" id="icon-mycomputer" href="mycomputer.html" target="mcframe">
-        <img src="assets/icons/startmenu/mycomputer.png" alt="내 컴퓨터 아이콘">
-        <span>내 컴퓨터</span>
+      <!-- 1열 (인겸 기본 + 조원 앱) -->
+      <a class="desktop-icon" id="icon-mycomputer" style="left:18px;top:18px" href="mycomputer.html" target="mcframe">
+        <img src="assets/icons/startmenu/mycomputer.png" alt="내 컴퓨터 아이콘"><span>내 컴퓨터</span>
       </a>
-      <a class="desktop-icon" id="icon-recycle" href="recyclebin.html" target="rbframe">
-        <img src="assets/icons/recycle.png" alt="휴지통 아이콘">
-        <span>휴지통</span>
+      <a class="desktop-icon" id="icon-recycle" style="left:18px;top:106px" href="recyclebin.html" target="rbframe">
+        <img src="assets/icons/recycle.png" alt="휴지통 아이콘"><span>휴지통</span>
+      </a>
+      <!-- 경록: 브라우저 -->
+      <a class="desktop-icon" id="icon-ie" style="left:18px;top:194px" href="browser/ie6.html" target="ieframe">
+        <img src="assets/icons/startmenu/ie.png" alt="익스플로러 아이콘"><span>익스플로러</span>
+      </a>
+      <!-- 한결: 생산성·오락 -->
+      <a class="desktop-icon" id="icon-memo" style="left:18px;top:282px" href="apps/memo.html" target="memoframe">
+        <img src="assets/icons/startmenu/memo.png" alt="메모장 아이콘"><span>메모장</span>
+      </a>
+      <a class="desktop-icon" id="icon-gallery" style="left:18px;top:370px" href="apps/gallery.html" target="galframe">
+        <img src="assets/icons/startmenu/mypictures.png" alt="사진첩 아이콘"><span>사진첩</span>
+      </a>
+      <a class="desktop-icon" id="icon-game" style="left:18px;top:458px" href="apps/game.html" target="gameframe">
+        <img src="assets/icons/startmenu/game.png" alt="게임 아이콘"><span>게임</span>
+      </a>
+      <!-- 2열 -->
+      <a class="desktop-icon" id="icon-calc" style="left:118px;top:18px" href="apps/calc.html" target="calcframe">
+        <img src="assets/icons/startmenu/calc.png" alt="계산기 아이콘"><span>계산기</span>
+      </a>
+      <!-- 희근: 미디어·팀 -->
+      <a class="desktop-icon" id="icon-video" style="left:118px;top:106px" href="media/video.html" target="vidframe">
+        <img src="assets/icons/startmenu/video.png" alt="곰플레이어 아이콘"><span>곰플레이어</span>
+      </a>
+      <a class="desktop-icon" id="icon-music" style="left:118px;top:194px" href="media/music.html" target="musframe">
+        <img src="assets/icons/startmenu/mymusic.png" alt="곰오디오 아이콘"><span>곰오디오</span>
+      </a>
+      <a class="desktop-icon" id="icon-team" style="left:118px;top:282px" href="media/team.html" target="teamframe">
+        <img src="assets/icons/startmenu/messenger.png" alt="팀 소개 아이콘"><span>팀 소개</span>
+      </a>
+      <a class="desktop-icon" id="icon-paint" style="left:118px;top:370px" href="media/paint.html" target="paintframe">
+        <img src="assets/icons/startmenu/paint.png" alt="그림판 아이콘"><span>그림판</span>
       </a>
 
 
@@ -609,6 +639,132 @@
         <div class="window-body">
           <iframe name="rbframe" frameborder="0" title="휴지통"></iframe>
         </div>
+      </div>
+
+      <!-- 익스플로러 창 (경록) -->
+      <div class="window" id="win-ie">
+        <div class="title-bar">
+          <img class="title-icon" src="assets/icons/startmenu/ie.png" alt="">
+          <span class="title-text">Internet Explorer</span>
+          <span class="win-buttons">
+            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
+            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
+            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
+          </span>
+        </div>
+        <div class="window-body"><iframe name="ieframe" frameborder="0" title="Internet Explorer"></iframe></div>
+      </div>
+
+      <!-- 메모장 창 (한결) -->
+      <div class="window" id="win-memo">
+        <div class="title-bar">
+          <img class="title-icon" src="assets/icons/startmenu/memo.png" alt="">
+          <span class="title-text">메모장</span>
+          <span class="win-buttons">
+            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
+            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
+            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
+          </span>
+        </div>
+        <div class="window-body"><iframe name="memoframe" frameborder="0" title="메모장"></iframe></div>
+      </div>
+
+      <!-- 사진첩 창 (한결) -->
+      <div class="window" id="win-gallery">
+        <div class="title-bar">
+          <img class="title-icon" src="assets/icons/startmenu/mypictures.png" alt="">
+          <span class="title-text">사진첩</span>
+          <span class="win-buttons">
+            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
+            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
+            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
+          </span>
+        </div>
+        <div class="window-body"><iframe name="galframe" frameborder="0" title="사진첩"></iframe></div>
+      </div>
+
+      <!-- 게임 창 (한결) -->
+      <div class="window" id="win-game">
+        <div class="title-bar">
+          <img class="title-icon" src="assets/icons/startmenu/game.png" alt="">
+          <span class="title-text">게임</span>
+          <span class="win-buttons">
+            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
+            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
+            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
+          </span>
+        </div>
+        <div class="window-body"><iframe name="gameframe" frameborder="0" title="게임"></iframe></div>
+      </div>
+
+      <!-- 계산기 창 (한결) -->
+      <div class="window" id="win-calc">
+        <div class="title-bar">
+          <img class="title-icon" src="assets/icons/startmenu/calc.png" alt="">
+          <span class="title-text">계산기</span>
+          <span class="win-buttons">
+            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
+            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
+            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
+          </span>
+        </div>
+        <div class="window-body"><iframe name="calcframe" frameborder="0" title="계산기"></iframe></div>
+      </div>
+
+      <!-- 곰플레이어 창 (희근) -->
+      <div class="window" id="win-video">
+        <div class="title-bar">
+          <img class="title-icon" src="assets/icons/startmenu/video.png" alt="">
+          <span class="title-text">곰플레이어</span>
+          <span class="win-buttons">
+            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
+            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
+            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
+          </span>
+        </div>
+        <div class="window-body"><iframe name="vidframe" frameborder="0" title="곰플레이어"></iframe></div>
+      </div>
+
+      <!-- 곰오디오 창 (희근) -->
+      <div class="window" id="win-music">
+        <div class="title-bar">
+          <img class="title-icon" src="assets/icons/startmenu/mymusic.png" alt="">
+          <span class="title-text">곰오디오</span>
+          <span class="win-buttons">
+            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
+            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
+            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
+          </span>
+        </div>
+        <div class="window-body"><iframe name="musframe" frameborder="0" title="곰오디오"></iframe></div>
+      </div>
+
+      <!-- 팀 소개 창 (희근) -->
+      <div class="window" id="win-team">
+        <div class="title-bar">
+          <img class="title-icon" src="assets/icons/startmenu/messenger.png" alt="">
+          <span class="title-text">팀 소개</span>
+          <span class="win-buttons">
+            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
+            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
+            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
+          </span>
+        </div>
+        <div class="window-body"><iframe name="teamframe" frameborder="0" title="팀 소개"></iframe></div>
+      </div>
+
+      <!-- 그림판 창 (희근) -->
+      <div class="window" id="win-paint">
+        <div class="title-bar">
+          <img class="title-icon" src="assets/icons/startmenu/paint.png" alt="">
+          <span class="title-text">그림판</span>
+          <span class="win-buttons">
+            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
+            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
+            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
+          </span>
+        </div>
+        <div class="window-body"><iframe name="paintframe" frameborder="0" title="그림판"></iframe></div>
       </div>
 
 
@@ -761,6 +917,15 @@
             <img src="assets/icons/recycle.png" alt="">
             <span>휴지통</span>
           </div>
+          <div class="task-btn" id="task-ie"><img src="assets/icons/startmenu/ie.png" alt=""><span>익스플로러</span></div>
+          <div class="task-btn" id="task-memo"><img src="assets/icons/startmenu/memo.png" alt=""><span>메모장</span></div>
+          <div class="task-btn" id="task-gallery"><img src="assets/icons/startmenu/mypictures.png" alt=""><span>사진첩</span></div>
+          <div class="task-btn" id="task-game"><img src="assets/icons/startmenu/game.png" alt=""><span>게임</span></div>
+          <div class="task-btn" id="task-calc"><img src="assets/icons/startmenu/calc.png" alt=""><span>계산기</span></div>
+          <div class="task-btn" id="task-video"><img src="assets/icons/startmenu/video.png" alt=""><span>곰플레이어</span></div>
+          <div class="task-btn" id="task-music"><img src="assets/icons/startmenu/mymusic.png" alt=""><span>곰오디오</span></div>
+          <div class="task-btn" id="task-team"><img src="assets/icons/startmenu/messenger.png" alt=""><span>팀 소개</span></div>
+          <div class="task-btn" id="task-paint"><img src="assets/icons/startmenu/paint.png" alt=""><span>그림판</span></div>
         </div>
 
         <!-- 오른쪽: 시스템 트레이 (시계는 아래 스크립트가 1초마다 갱신) -->
@@ -820,6 +985,16 @@
     // 앱마다 창 연결
     setupWindow('win-mycomputer', 'icon-mycomputer', 'task-mycomputer');
     setupWindow('win-recycle',    'icon-recycle',    'task-recycle');
+    // 조원 앱 창 연결 (경록·한결·희근)
+    setupWindow('win-ie',      'icon-ie',      'task-ie');
+    setupWindow('win-memo',    'icon-memo',    'task-memo');
+    setupWindow('win-gallery', 'icon-gallery', 'task-gallery');
+    setupWindow('win-game',    'icon-game',    'task-game');
+    setupWindow('win-calc',    'icon-calc',    'task-calc');
+    setupWindow('win-video',   'icon-video',   'task-video');
+    setupWindow('win-music',   'icon-music',   'task-music');
+    setupWindow('win-team',    'icon-team',    'task-team');
+    setupWindow('win-paint',   'icon-paint',   'task-paint');
 
 
     // ----------- 시작 메뉴 열고 닫기 -----------
