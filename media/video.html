@@ -324,7 +324,7 @@
         <div class="screen">
             <!-- 실제 영상 (파일은 assets/video/ 폴더). 없으면 광고가 그대로 보임 -->
             <video id="video" preload="metadata">
-                <source src="assets/video/sample.mp4" type="video/mp4">
+                <source src="assets/video/bear.mp4" type="video/mp4">
             </video>
 
             <!-- 광고 영역 (영상 시작 전). 사진 속 '여자 광고' 자리 -->
@@ -395,10 +395,8 @@
         /* ===== 영상 목록 (제목 + 경로) =====
            ※ 배열은 강의에서 깊게 다루진 않았지만 여러 영상을 다루려 사용 */
         var videos = [                /* [강의 외] 배열. 6장엔 배열이 없지만 여러 데이터(색 목록·곡 목록 등)를 한 변수에 담으려 사용 */
-            { title: "팀 소개 영상.mp4",       src: "assets/video/sample.mp4" },
-            { title: "체육대회 하이라이트.mp4", src: "assets/video/sample2.mp4" },
-            { title: "졸업여행 브이로그.mp4",   src: "assets/video/sample3.mp4" },
-            { title: "동아리 공연.mp4",        src: "assets/video/sample4.mp4" }
+            { title: "곰 영상 (bear.mp4)",      src: "assets/video/bear.mp4" },
+            { title: "영화 예고편 (movie.mp4)", src: "assets/video/movie.mp4" }
         ];
 
         var current = 0;        /* 현재 영상 번호 */
