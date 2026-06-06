@@ -1,16 +1,12 @@
 <!DOCTYPE html>
-<!-- Internet Explorer 6 브라우저 UI를 HTML/CSS로 재현한 페이지 -->
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
     <title>Microsoft Internet Explorer</title>
-    <!-- 브라우저 UI 전용 스타일시트 연결 -->
     <link rel="stylesheet" href="ie6_style.css">
 </head>
 <body>
-    <!-- 브라우저 상단 전체 영역: 메뉴바, 툴바, 주소표시줄 포함 -->
     <div class="browser-header">
-        <!-- 메뉴바: 파일·편집·보기 등 상단 텍스트 메뉴 -->
         <div class="menu-bar">
             <div class="menu-item">파일(<u>F</u>)</div>
             <div class="menu-item">편집(<u>E</u>)</div>
@@ -20,9 +16,7 @@
             <div class="menu-item">도움말(<u>H</u>)</div>
         </div>
 
-        <!-- 툴바: 뒤로/앞으로/중지/새로고침 등 도구 버튼 모음 -->
         <div class="toolbar">
-            <!-- 뒤로 버튼: disabled 클래스로 비활성화 상태 표현 -->
             <button class="tool-btn disabled" id="btn-back">
                 <div class="tool-icon-box">
                     <img src="icons/arrowleft_green_32_d.png" alt="뒤로">
@@ -33,7 +27,6 @@
                 <span class="triangle">▼</span>
             </button>
 
-            <!-- 앞으로 버튼: 비활성화 상태 -->
             <button class="tool-btn disabled" id="btn-forward">
                 <div class="tool-icon-box">
                     <img src="icons/arrowright_green_32_d.png" alt="앞으로">
@@ -43,7 +36,6 @@
                 <span class="triangle">▼</span>
             </button>
 
-            <!-- 중지·새로고침·홈 버튼 그룹 -->
             <button class="tool-btn" id="btn-stop">
                 <div class="tool-icon-box">
                     <img src="icons/stop_doc_32.png" alt="X">
@@ -60,10 +52,8 @@
                 </div>
             </button>
 
-            <!-- 툴바 구분선 (세로줄) -->
             <div class="separator"></div>
-
-            <!-- 검색·즐겨찾기·기록 버튼 그룹 -->
+            
             <button class="tool-btn" id="btn-search">
                 <div class="tool-icon-box">
                     <img src="icons/search_32.png" alt="🔍">
@@ -82,10 +72,8 @@
                 </div>
             </button>
 
-            <!-- 두 번째 구분선 -->
             <div class="separator"></div>
 
-            <!-- 메일·인쇄 버튼 그룹 -->
             <button class="tool-btn" id="btn-mail">
                 <div class="tool-icon-box">
                     <img src="icons/mail-32.webp" alt="✉">
@@ -102,10 +90,8 @@
             </button>
         </div>
 
-        <!-- 주소표시줄: 아이콘, URL 입력창, 이동 버튼 포함 -->
         <div class="address-bar">
             <span class="address-label">주소(<u>D</u>)</span>
-            <!-- URL 입력 영역: 파비콘 아이콘 + 텍스트 입력창 -->
             <div class="address-input-wrapper">
                 <div class="address-icon-box">
                     <img src="icons/test.png" alt="🌐">
@@ -121,15 +107,11 @@
         </div>
     </div>
 
-    <!-- 브라우저 본문 영역: iframe으로 yahoo.html 페이지를 내부에 표시 -->
     <div class="browser-body">
-        <!-- iframe: 다른 HTML 파일을 현재 페이지 안에 창처럼 삽입하는 태그 -->
         <iframe class="browser-iframe" id="inner-web-content" src="yahoo.html"></iframe>
     </div>
-
-    <!-- 상태표시줄: 하단에 로딩 상태와 보안 영역 정보를 표시 -->
+    
     <div class="status-bar">
-        <!-- 왼쪽: 현재 상태 메시지("완료" 등) -->
         <div class="status-left">
             <div class="status-inset">
                 <span class="status-icon"><img src="icons/test.png" alt="🌐"></span>
@@ -137,9 +119,7 @@
             </div>
         </div>
         
-        <!-- 오른쪽: 보안 영역 표시 패널들 -->
         <div class="status-right">
-            <!-- 인터넷 영역 표시칸 -->
             <div class="status-zone">
                 <div class="status-inset">
                     <span class="status-icon"><img src="icons/explorer_253.ico" alt="🌍"></span>
