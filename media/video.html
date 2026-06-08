@@ -314,9 +314,9 @@
                 <span class="icon" title="항상 위에">⚑</span>     <!-- 핀/북마크 -->
                 <span class="icon" title="전체화면" onclick="goFullscreen()">⛶</span> <!-- 전체화면 -->
                 <span class="divider"></span>                    <!-- 점선 구분 -->
-                <span class="icon winbtn" title="최소화">─</span> <!-- 최소화 -->
-                <span class="icon winbtn" title="최대화">□</span> <!-- 최대화 -->
-                <span class="icon winbtn" title="닫기">✕</span>   <!-- 닫기 -->
+                <span class="icon winbtn" title="최소화" onclick="parent.postMessage({action:'min',id:'win-video'},'*')">─</span> <!-- 최소화 -->
+                <span class="icon winbtn" title="최대화" onclick="parent.postMessage({action:'max',id:'win-video'},'*')">□</span> <!-- 최대화 -->
+                <span class="icon winbtn" title="닫기" onclick="parent.postMessage({action:'close',id:'win-video'},'*')">✕</span>   <!-- 닫기 -->
             </div>
         </div>
 

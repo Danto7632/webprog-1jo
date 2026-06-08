@@ -219,8 +219,8 @@
                 <span class="icon" title="음향효과">◉</span>     <!-- 음향 효과 -->
                 <span class="icon" title="항상 위에">⚑</span>     <!-- 핀 -->
                 <span class="divider"></span>                    <!-- 점선 구분 -->
-                <span class="icon winbtn" title="최소화">─</span> <!-- 최소화 -->
-                <span class="icon winbtn" title="닫기">✕</span>   <!-- 닫기 -->
+                <span class="icon winbtn" title="최소화" onclick="parent.postMessage({action:'min',id:'win-music'},'*')">─</span> <!-- 최소화 -->
+                <span class="icon winbtn" title="닫기" onclick="parent.postMessage({action:'close',id:'win-music'},'*')">✕</span>   <!-- 닫기 -->
             </div>
         </div>
 

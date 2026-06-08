@@ -714,30 +714,14 @@
       </div>
 
       <!-- 곰플레이어 창 (희근) -->
-      <div class="window" id="win-video">
-        <div class="title-bar">
-          <img class="title-icon" src="assets/icons/startmenu/video.png" alt="">
-          <span class="title-text">곰플레이어</span>
-          <span class="win-buttons">
-            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
-            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
-            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
-          </span>
-        </div>
+      <!-- 곰플레이어: video.html 자체 GOM 타이틀바를 쓰므로 공통 타이틀바 없음 -->
+      <div class="window no-chrome" id="win-video">
         <div class="window-body"><iframe name="vidframe" frameborder="0" title="곰플레이어"></iframe></div>
       </div>
 
       <!-- 곰오디오 창 (희근) -->
-      <div class="window" id="win-music">
-        <div class="title-bar">
-          <img class="title-icon" src="assets/icons/startmenu/mymusic.png" alt="">
-          <span class="title-text">곰오디오</span>
-          <span class="win-buttons">
-            <a class="win-btn" title="최소화"><img src="assets/win/btn_min.png" alt="최소화"></a>
-            <a class="win-btn" title="최대화"><img src="assets/win/btn_max.png" alt="최대화"></a>
-            <a class="win-btn" title="닫기"><img src="assets/win/btn_close.png" alt="닫기"></a>
-          </span>
-        </div>
+      <!-- 곰오디오: music.html 자체 GOM 타이틀바를 쓰므로 공통 타이틀바 없음 -->
+      <div class="window no-chrome" id="win-music">
         <div class="window-body"><iframe name="musframe" frameborder="0" title="곰오디오"></iframe></div>
       </div>
 
@@ -1005,6 +989,32 @@
         });
       }
     }
+
+    // iframe 안(곰플레이어·곰오디오)의 자체 GOM 타이틀바 버튼이 부모 창을 제어하도록 노출
+    // [강의 외] window.parent 로 부모 페이지의 함수를 호출하는 방식
+    window.appWinClose = function(winId) {
+      var w = document.getElementById(winId);
+      if (!w) return;
+      w.classList.remove('open');
+      w.classList.remove('maximized');
+      var task = document.getElementById('task-' + winId.replace('win-', ''));
+      if (task) task.classList.remove('show');
+    };
+    window.appWinMin = function(winId) {
+      var w = document.getElementById(winId);
+      if (w) w.classList.remove('open');   // 창만 숨김(작업표시줄 버튼은 유지)
+    };
+    window.appWinMax = function(winId) {
+      var w = document.getElementById(winId);
+      if (w) w.classList.toggle('maximized');
+    };
+    // [강의 외] file:// 환경에선 iframe→parent 직접 호출이 차단(origin null)되므로 postMessage 로 받음
+    window.addEventListener('message', function(e) {
+      var d = e.data || {};
+      if (d.action === 'close') appWinClose(d.id);
+      else if (d.action === 'min') appWinMin(d.id);
+      else if (d.action === 'max') appWinMax(d.id);
+    });
 
     // 앱마다 창 연결
     setupWindow('win-mycomputer', 'icon-mycomputer', 'task-mycomputer');
