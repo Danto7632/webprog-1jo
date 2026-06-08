@@ -353,6 +353,7 @@ function addNumber(value){
 // = 버튼을 눌렀을 때 수식을 계산하는 함수
 function calculate(){
 
+    // [참고] 수업 범위 밖 — try/catch: 오류가 생겨도 프로그램이 멈추지 않도록 감싸는 구문. 잘못된 수식 입력에 대비해 사용
     try{
 
         // [참고] 수업 범위 밖 — eval()은 문자열을 JS 코드로 실행하는 내장 함수.
@@ -411,6 +412,7 @@ function clearEntry(){
 
     // 수식에서 가장 마지막에 등장한 연산자의 위치를 찾음
     // lastIndexOf: 문자열에서 특정 문자가 마지막으로 나타나는 인덱스를 반환 (없으면 -1)
+    // [참고] 수업 범위 밖 — Math.max: 여러 값 중 가장 큰 값을 반환. 네 연산자 중 가장 오른쪽(마지막) 위치를 찾기 위해 사용
     // Math.max로 네 연산자 중 가장 오른쪽 위치를 선택
     let lastOperator = Math.max(
         expression.lastIndexOf("+"),

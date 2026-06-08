@@ -218,7 +218,7 @@ function createBoard(){
     document.getElementById("board");
 
     // 이전 게임의 셀을 모두 지움
-    board.innerHTML = "";
+    board.innerHTML = ""; // [강의 외] innerHTML: 요소 안의 HTML 내용을 통째로 교체. 이전 셀을 한번에 지우기 위해 사용
 
     // 지뢰 목록·게임오버 상태 초기화
     mines = [];
@@ -299,7 +299,7 @@ function openCell(index,cell){
         // 모든 지뢰 위치 공개
         revealMines();
 
-        alert("게임 오버");
+        alert("게임 오버"); // [강의 외] alert: 브라우저 팝업 메시지창. 게임 종료 시 결과를 즉시 알리기 위해 사용
 
         return;
     }
@@ -396,7 +396,7 @@ function checkWin(){
         document.getElementById("face")
         .innerText = "😎";
 
-        alert("승리!");
+        alert("승리!"); // [강의 외] alert: 브라우저 팝업 메시지창. 승리 결과 알림
     }
 }
 

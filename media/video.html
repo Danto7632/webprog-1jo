@@ -314,6 +314,7 @@
                 <span class="icon" title="항상 위에">⚑</span>     <!-- 핀/북마크 -->
                 <span class="icon" title="전체화면" onclick="goFullscreen()">⛶</span> <!-- 전체화면 -->
                 <span class="divider"></span>                    <!-- 점선 구분 -->
+                <!-- [강의 외] parent.postMessage: iframe 안에서 부모 창에 메시지를 보내는 함수. iframe 밖의 창 제어(최소화·최대화·닫기)가 필요해 사용 -->
                 <span class="icon winbtn" title="최소화" onclick="parent.postMessage({action:'min',id:'win-video'},'*')">─</span> <!-- 최소화 -->
                 <span class="icon winbtn" title="최대화" onclick="parent.postMessage({action:'max',id:'win-video'},'*')">□</span> <!-- 최대화 -->
                 <span class="icon winbtn" title="닫기" onclick="parent.postMessage({action:'close',id:'win-video'},'*')">✕</span>   <!-- 닫기 -->
