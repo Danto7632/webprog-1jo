@@ -131,6 +131,15 @@
             </div>
         </div>
     </div>
+
+    <!-- [강의 외] 주소창에 입력한 주소로 iframe 이동 -->
+    <script>
+      var frame = document.getElementById('inner-web-content');  // 내용이 표시되는 iframe
+      var addr  = document.getElementById('address-input');      // 주소 입력칸
+      // 이동(GO) 버튼 클릭 또는 Enter 키 → 입력한 주소를 iframe 에 싣는다
+      document.getElementById('btn-go').addEventListener('click', function () { frame.src = addr.value; });
+      addr.addEventListener('keydown', function (e) { if (e.key === 'Enter') { frame.src = addr.value; } });
+    </script>
 </body>
 </html>
 
