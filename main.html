@@ -401,6 +401,10 @@
     width: 640px;
     height: 480px;                  /* 내 컴퓨터 창은 조금 크게 */
   }
+  #win-calc {
+    width: 320px;                   /* 계산기 내용에 맞춰 작게 (빈 공간 제거) */
+    height: 250px;
+  }
 
 
   /* ============================================================
@@ -1039,11 +1043,27 @@
     startBtn.addEventListener('click', function() {
       startMenu.classList.toggle('open');     // 시작 버튼 누를 때마다 열고/닫기
     });
-    // 메뉴 항목(잎)을 클릭하면 메뉴를 닫음 (모든 프로그램은 하위메뉴 부모라 제외)
-    var smItems = document.querySelectorAll('.sm-item');
-    for (var k = 0; k < smItems.length; k++) {
-      smItems[k].addEventListener('click', function() {
-        startMenu.classList.remove('open');
+    // 메뉴 항목(잎)을 클릭하면 메뉴를 닫고 해당 창을 연다 (모든 프로그램 부모 div 는 제외)
+    // 인겸: 시작 메뉴 항목도 바탕화면 아이콘처럼 동작 — '인터넷'→익스플로러(야후),
+    //       '그림판'→그림판, 그 외엔 마땅히 연결할 앱이 없어 모두 '내 컴퓨터' 를 연다.
+    //       (해당 바탕화면 아이콘을 대신 클릭해 기존 창 열기 동작을 그대로 재사용)
+    function openFromMenu(item) {
+      if (item.id === 'menu-help') { return; }   // 도움말 및 지원은 자체 동작이 있어 제외
+      var label = item.textContent;             // [강의 외] 항목의 글자를 읽어 무엇을 열지 판단
+      if (label.indexOf('인터넷') > -1 || label.indexOf('Internet Explorer') > -1) {
+        document.getElementById('icon-ie').click();
+      } else if (label.indexOf('그림판') > -1) {
+        document.getElementById('icon-paint').click();
+      } else {
+        document.getElementById('icon-mycomputer').click();
+      }
+    }
+    // 왼쪽·오른쪽 열의 잎 항목(.sm-item) + 모든 프로그램의 잎 항목(a.mi)
+    var menuLeaves = document.querySelectorAll('.sm-item, a.mi');
+    for (var k = 0; k < menuLeaves.length; k++) {
+      menuLeaves[k].addEventListener('click', function() {
+        openFromMenu(this);
+        startMenu.classList.remove('open');      // 클릭하면 시작 메뉴 닫기
       });
     }
 

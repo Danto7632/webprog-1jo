@@ -132,13 +132,15 @@
         </div>
     </div>
 
-    <!-- [강의 외] 주소창에 입력한 주소로 iframe 이동 -->
+    <!-- [강의 외] 주소창에 입력한 주소를 '새 탭'으로 연다 (window.open)
+         · naver 같은 실제 사이트는 보안(X-Frame-Options)상 iframe 안에는 못 뜨므로,
+           진짜 브라우저 새 탭으로 띄워야 정상적으로 열린다.
+         · 화면 안 iframe 은 시작페이지(야후)를 계속 보여준다. -->
     <script>
-      var frame = document.getElementById('inner-web-content');  // 내용이 표시되는 iframe
-      var addr  = document.getElementById('address-input');      // 주소 입력칸
-      // 이동(GO) 버튼 클릭 또는 Enter 키 → 입력한 주소를 iframe 에 싣는다
-      document.getElementById('btn-go').addEventListener('click', function () { frame.src = addr.value; });
-      addr.addEventListener('keydown', function (e) { if (e.key === 'Enter') { frame.src = addr.value; } });
+      var addr = document.getElementById('address-input');   // 주소 입력칸
+      // 이동(GO) 버튼 클릭 또는 Enter 키 → 입력한 주소를 새 탭에서 연다
+      document.getElementById('btn-go').addEventListener('click', function () { window.open(addr.value); });
+      addr.addEventListener('keydown', function (e) { if (e.key === 'Enter') { window.open(addr.value); } });  // [강의 외] Enter 키 감지(e.key)
     </script>
 </body>
 </html>

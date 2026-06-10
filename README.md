@@ -10,12 +10,13 @@
 
 | 담당 | 파트 | 폴더 | 주요 파일 |
 |------|------|------|-----------|
-| **정인겸** | 시스템 · 프레임 · 종료 *(기본 틀)* | `/` · `shutdown/` | `boot` · `login` · `main` · `mycomputer` · `recyclebin` · `shutdown/*` · `common.css` · `app.css` |
+| **윤희근** *(팀장)* | 미디어 · 팀 소개 | `media/` | `video.html` · `music.html` · `team.html` · `paint.html` |
+| **정인겸** *(발표자)* | 시스템 · 프레임 · 종료 *(기본 틀)* | `/` · `shutdown/` | `boot` · `login` · `main` · `mycomputer` · `recyclebin` · `shutdown/*` · `common.css` · `app.css` |
 | **백경록** | 브라우저 (옛 IE6 / 야후) | `browser/` | `ie6.html` · `yahoo.html` |
-| **가정운** | **PPT · 대본** *(발표 전담)* | 발표 자료 | `1조_발표초안.pptx` · 발표 대본 |
 | **이한결** | 생산성 · 오락 | `apps/` | `calc.html` · `gallery.html` · `game.html` · `memo.html` |
-| **윤희근** | 미디어 · 팀 소개 | `media/` | `video.html` · `music.html` · `team.html` · `paint.html` |
+| **가정운** | **PPT · 대본** *(문서·발표 자료 전담)* | 발표 자료 | `웹프기 1조 ppt 최종본.pdf` · 발표 대본 |
 
+> 팀장은 **윤희근**, 발표는 **정인겸**이 맡았습니다.
 > 정인겸의 파일이 전체를 잇는 **기본 틀**이라 루트에 두고, 각 조원 파트는 폴더로 구분했습니다.
 > **`help.html`** 은 특정 파트가 아닌 **공통 발표·설명 페이지**(도움말 및 지원)로, 시작 메뉴에서 열립니다.
 
@@ -29,8 +30,9 @@
 [login.html]   사용자 선택(눈꽃·기타·나비·축구공) + 비밀번호
      ↓  폼 제출
 [main.html]    바탕화면 · 시작 메뉴 · 작업표시줄 · 실시간 시계
-     ↓  아이콘 클릭 → 창(iframe)으로 열림
-   내 컴퓨터 · 휴지통 · 익스플로러 · 계산기 · 그림판 · 곰플레이어 · 팀 소개 …
+     ↓  아이콘 / 시작 메뉴 클릭 → 창(iframe)으로 열림
+   내 컴퓨터 · 휴지통 · 익스플로러(야후) · 계산기 · 게임 · 그림판
+   · 곰플레이어 · 곰오디오 · 메모장 · 사진첩 · 팀 소개
      ↓  시작 메뉴 → 컴퓨터 끄기 → [끄기]
 [shutdown/shutdown-progress.html]  "Windows를 종료하는 중..." (4초)
      ↓  meta refresh
@@ -50,10 +52,11 @@
 ├─ help.html                                   # 공통: 도움말·발표 설명 페이지
 ├─ common.css · app.css                        # 인겸: 공통 스타일
 ├─ assets/                                      # 공통 이미지 자산 (실제 XP 아이콘 등)
-├─ browser/    (ie6, yahoo + icons, images)    # 경록
+├─ browser/    (ie6, yahoo + icons, images)    # 경록 · 주소창 직접 이동 기능 포함
 ├─ apps/       (calc, gallery, game, memo + photo)  # 한결
-├─ media/      (video, music, team, paint + media, assets)  # 희근
+├─ media/      (video, music, team, paint + assets[실제 영상·음악])  # 희근
 ├─ shutdown/   (shutdown-progress, shutdown, shutdown1)     # 종료 흐름
+├─ 웹프기 1조 ppt 최종본.pdf                    # 발표 자료 (정운)
 └─ README.md
 ```
 
@@ -87,13 +90,17 @@
 
 - **HTML** — 시맨틱 태그(`header`/`nav`/`footer`/`section`/`article`/`aside`/`time`), `form`, `iframe`, `table`, `dl`, `details`/`summary`, `audio`/`video`, `pre`/`code`
 - **CSS** — `@keyframes` 애니메이션, `flex`/`grid`, 그라데이션, `position`, `:hover`, `transition`, `border-collapse`
-- **JavaScript** — `getElementById`, `classList`, `style`, `addEventListener`, `querySelectorAll`
+- **JavaScript** — `getElementById`, `classList`, `style`, `addEventListener`, `querySelectorAll`, `for` 반복문, `if` 토글, 배열, 함수
+  - 시작 메뉴 항목 클릭 → 해당 창 열기 (인터넷→야후 / 그 외→내 컴퓨터)
+  - 그림판 `floodFill`(같은 색 번지기) · 메모장 `oninput` 실시간 글자 수
+  - 브라우저 주소창에 주소 입력 → 새 탭으로 열기 (`window.open`)
 
-> 추가 학습 코드(`meta refresh`, `Date`+`setInterval` 시계, `transform: scale`)는 발표에서 별도로 설명합니다.
+> 배운 범위를 살짝 넘어선 부분(`meta refresh`, `Date`+`setInterval` 시계, `transform: scale`,
+> `postMessage` 창 제어)은 코드에 **`[강의 외]`** 주석으로 표시하고 발표에서 별도 설명합니다.
 
 ---
 
-## 🚧 진행 상황
+## ✅ 진행 상황 — 완성
 
 - [x] 인겸 기본 틀 (부팅 · 로그인 · 데스크톱 · 기본 창)
 - [x] 각 조원 초안 통합 (파트별 폴더)
@@ -101,8 +108,13 @@
 - [x] 드라이브 아이콘(플로피·CD) 등 깨진 자산 보완
 - [x] 도움말 페이지(`help.html`) + 시작 메뉴 연결
 - [x] 종료 흐름 완성 (종료 중 → 꺼진 컴퓨터 → 전원 클릭 → 재부팅 루프)
-- [ ] 미디어 실제 영상·음악 파일 교체 (현재 더미/placeholder)
-- [ ] 발표 자료(PPT·대본) · 시연 리허설 — **가정운 전담**
+- [x] **미디어 실제 영상·음악 파일 적용** (`bear.mp4` · `movie.mp4` · `old_pop.mp3`)
+- [x] **곰플레이어·곰오디오 독립 타이틀바**(`postMessage` 로 부모 창 닫기·최소화)
+- [x] **시작 메뉴 전체 항목 상호작용**(인터넷→야후 / 그 외→내 컴퓨터)
+- [x] **익스플로러 주소창 직접 이동 기능**
+- [x] 발표 자료(PPT 최종본 · 대본) 완성 — **가정운 · 정인겸**
+
+> 🎉 부팅부터 종료, 다시 부팅까지 **한 바퀴 루프 + 9개 앱**이 모두 동작하는 완성본입니다.
 
 ---
 
