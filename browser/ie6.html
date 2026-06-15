@@ -136,11 +136,72 @@
          · naver 같은 실제 사이트는 보안(X-Frame-Options)상 iframe 안에는 못 뜨므로,
            진짜 브라우저 새 탭으로 띄워야 정상적으로 열린다.
          · 화면 안 iframe 은 시작페이지(야후)를 계속 보여준다. -->
-    <script>
+    <!--script>
       var addr = document.getElementById('address-input');   // 주소 입력칸
       // 이동(GO) 버튼 클릭 또는 Enter 키 → 입력한 주소를 새 탭에서 연다
       document.getElementById('btn-go').addEventListener('click', function () { window.open(addr.value); });
       addr.addEventListener('keydown', function (e) { if (e.key === 'Enter') { window.open(addr.value); } });  // [강의 외] Enter 키 감지(e.key)
+    </script-->
+    <script>
+    var addr = document.getElementById('address-input');
+    var iframe = document.getElementById('inner-web-content');
+    var statusMessage = document.getElementById('status-message');
+
+    function normalizeUrl(value) {
+        var url = value.trim();
+
+        if (!url) return '';
+
+        // 로컬 페이지는 그대로 허용
+        if (url.endsWith('.html')) {
+        return url;
+        }
+
+        // http:// 또는 https://를 안 쓴 경우 자동으로 https:// 붙이기
+        if (!/^https?:\/\//i.test(url)) {
+        url = 'https://' + url;
+        }
+
+        return url;
+    }
+
+    function goToAddress() {
+        var url = normalizeUrl(addr.value);
+
+        if (!url) return;
+
+        addr.value = url;
+        statusMessage.textContent = '연결 중...';
+
+        // 기존 window.open 대신 iframe 내부에서 이동
+        iframe.src = url;
+    }
+
+    document.getElementById('btn-go').addEventListener('click', goToAddress);
+
+    addr.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+        goToAddress();
+        }
+    });
+
+    iframe.addEventListener('load', function () {
+        statusMessage.textContent = '완료';
+    });
+
+    document.getElementById('btn-home').addEventListener('click', function () {
+        addr.value = 'yahoo.html';
+        iframe.src = 'yahoo.html';
+        statusMessage.textContent = '완료';
+    });
+
+    document.getElementById('btn-refresh').addEventListener('click', function () {
+        iframe.src = iframe.src;
+    });
+
+    document.getElementById('btn-stop').addEventListener('click', function () {
+        statusMessage.textContent = '중지됨';
+    });
     </script>
 </body>
 </html>
